@@ -1,0 +1,37 @@
+# Ignorar archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Ignorar archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignorar logs
+*.log
+logs/
+
+# Ignorar archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Ignorar archivos de configuración local (si los hubiera)
+config.local.php
+
+# Ignorar archivos de documentación temporal
+CAMBIOS_CONTRASENA.txt
+RESUMEN_PROYECTO.txt
+INSTRUCCIONES.md
+
+# No ignorar archivos importantes
+!.gitkeep
+
+#ignora archivos .rar, .zip y .7z
+*.rar
+*.zip
+*.7z
+
+

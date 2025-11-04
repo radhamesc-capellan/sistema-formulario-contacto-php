@@ -7,7 +7,8 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - .:/var/www/html
+      - ./public:/var/www/html
+      - ./sql:/docker-entrypoint-initdb.d
     depends_on:
       - db
 
@@ -17,13 +18,26 @@ services:
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: tienda_paraguas
+      MYSQL_DATABASE: formulario_contacto
       MYSQL_USER: usuario
-      MYSQL_PASSWORD: dtan1928.
+      MYSQL_PASSWORD: contrasenia_aca
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      - db
 
 volumes:
   db_data:
